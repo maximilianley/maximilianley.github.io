@@ -1618,6 +1618,32 @@
     </aside>
 
     <script>
+
+        async function registerVisit() {
+
+            const endpoint =
+                "https://website-analytics.maximilianthomasley.workers.dev/";
+        
+            const data = new URLSearchParams({
+                page: window.location.pathname,
+                referrer: document.referrer
+            });
+        
+            try {
+                await fetch(endpoint, {
+                    method: "POST",
+                    body: data
+                });
+        
+                console.log("Visit registered!");
+        
+            } catch (error) {
+                console.error("Could not register visit:", error);
+            }
+        }
+        
+        registerVisit();
+        
         const deVersionBanner = document.querySelector('.de-version-banner');
         const deVersionClose = document.querySelector('.de-version-close');
 
